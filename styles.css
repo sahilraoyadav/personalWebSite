@@ -36,3 +36,83 @@ header{border-bottom:3px solid var(--seahawk-teal);box-shadow:0 8px 30px #0002}.
 
 /* Interactive editorial journey */
 [hidden]{display:none!important}.hero-kicker{font:11px monospace;color:var(--blue);letter-spacing:2px;margin-top:12px}.story-v2{position:relative}.story-v2>h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(36px,6vw,70px);max-width:900px}.story-progress{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:30px 0 16px}.story-progress>span{font:12px monospace;letter-spacing:1px;color:var(--accent)}.story-progress progress{flex:1;min-width:80px;height:7px;accent-color:var(--seahawk-teal)}.story-progress button{font-size:12px}.story-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:20px}.story-tabs button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:16px 12px;border-radius:8px;border-top:3px solid var(--line)}.story-tabs button.active{border-top-color:var(--accent);background:linear-gradient(160deg,#00768036,transparent),var(--panel)}.story-tabs b{font:27px Georgia,serif;color:var(--accent)}.story-tabs span{font-size:13px;color:var(--text);font-weight:650}.story-tabs small{font:10px/1.4 monospace;color:var(--muted);letter-spacing:0}.narrative-panel{margin:0 0 24px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);animation:chapter-in .45s ease both}.narrative-top{position:relative;isolation:isolate;overflow:hidden;padding:clamp(25px,5vw,58px);background:radial-gradient(ellipse at 100% 0%,#00768065,transparent 65%),repeating-radial-gradient(ellipse at 100% 120%,transparent 0 25px,#54d2cf12 26px 27px),var(--panel);border-bottom:1px solid var(--line)}.chapter-watermark{position:absolute;right:10px;top:-60px;font:clamp(160px,30vw,320px)/1 Georgia,serif;color:var(--blue);opacity:.09;z-index:-1}.narrative-top h3{font:normal clamp(29px,4.5vw,52px)/1.12 Georgia,serif;letter-spacing:-.04em;max-width:780px;margin:20px 0 28px}.story-question{border-left:3px solid var(--accent);padding-left:15px}.story-question span{font:10px monospace;letter-spacing:2px;color:var(--accent)}.story-question p{font-size:17px;margin:6px 0;color:var(--text)}.narrative-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;padding:clamp(20px,4vw,42px)}.chapter-prose p{font-size:16px;line-height:1.9;margin:0 0 20px}.chapter-prose p:first-child:first-letter{float:left;font:48px/.9 Georgia,serif;color:var(--accent);margin:6px 7px 0 0}.narrative-body aside{border-left:1px solid var(--line);padding-left:25px}.narrative-body aside small{font-size:10px;letter-spacing:1.4px}.chapter-flow{display:grid;gap:12px;margin:16px 0 25px}.chapter-flow div{position:relative;border:1px solid var(--line);background:var(--bg);padding:10px 12px;border-radius:6px;font-size:13px;color:var(--text)}.chapter-flow div:not(:last-child):after{content:"↓";position:absolute;bottom:-15px;left:24px;color:var(--blue);font-size:12px}.chapter-flow b{color:var(--accent);font:11px monospace;margin-right:9px}.chapter-proof{font-size:14px;color:var(--text);font-weight:650}.narrative-body aside .button{font-size:12px}.story-arrows{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 30px}.story-arrows span{font:12px monospace;color:var(--muted)}button:disabled{opacity:.38;cursor:default}.story-epilogue{border-top:1px solid var(--line);padding:30px 0 0;margin-top:32px}.story-epilogue h3{font:normal clamp(25px,4vw,38px) Georgia,serif}.story-epilogue p{max-width:750px}@keyframes chapter-in{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:800px){.story-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.narrative-body{grid-template-columns:1fr}.narrative-body aside{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}@media(max-width:480px){.story-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.story-arrows button{font-size:11px;padding:8px}.story-progress{gap:8px}.story-progress>span{font-size:10px}.story-epilogue .button{margin-bottom:8px}}@media print{.story-controls,.story-arrows{display:none!important}.narrative-panel[hidden]{display:block!important}.narrative-panel{break-inside:auto}}
+
+/* Compact studio workspace: desktop rail, mobile navigation, selectable views. */
+.workspace{--rail:210px}
+.workspace header{position:fixed;inset:0 auto 0 0;width:var(--rail);height:100dvh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:20px;padding:25px 15px;border:0;border-right:1px solid var(--line);background:var(--panel);overflow-y:auto;box-shadow:none;z-index:20}
+.workspace header .brand{font-size:31px;padding:8px 10px}
+.workspace header .brand:after{content:"INTELLIGENCE STUDIO";font:9px/1.5 monospace;letter-spacing:1px;color:var(--muted);position:absolute;left:25px;top:84px}
+.workspace header nav{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin-top:15px}
+.workspace header nav a{display:block;border:1px solid transparent;border-radius:7px;padding:11px 12px;font:13px/1.35 system-ui,sans-serif;color:var(--muted)}
+.workspace header nav a[aria-current="page"]{border-color:var(--seahawk-teal);background:#00768024;color:var(--accent)}
+.workspace header nav a:hover{background:#00768016;color:var(--text)}
+.workspace header nav button{align-self:flex-start;margin:12px 0 0}
+.workspace .quick-search{font-size:12px;text-align:left;padding:12px 10px;border-style:dashed;color:var(--muted)}
+.workspace main{width:calc(100% - var(--rail));margin-left:var(--rail);margin-right:0;max-width:none;padding:0 clamp(18px,3vw,48px) 22px}
+.workspace footer{margin-left:var(--rail);padding:15px 20px;font-size:12px}
+.workspace .console-bar{padding:14px 0;font-size:10px}
+.workspace-context{font:10px monospace;letter-spacing:1.5px;color:var(--blue);padding-top:18px}
+.workspace-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 15px;padding-bottom:12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:4}
+.workspace-tab{font-size:12px;border-radius:7px;padding:8px 13px;white-space:nowrap}
+.workspace-tab.active{background:var(--seahawk-teal);border-color:var(--seahawk-teal);color:white}
+.workspace-view{animation:chapter-in .25s ease both}
+.workspace-view section,.workspace main>section{padding:22px 0 30px;border-bottom:0;scroll-margin-top:75px}
+.workspace-view section>h2,.workspace main>section>h2{font-size:clamp(25px,3.2vw,42px);margin:8px 0 15px}
+.workspace-view section>small{font-size:10px}
+.workspace .hero{padding:15px 0 12px;grid-template-columns:1.3fr .85fr;gap:20px}
+.workspace .hero h1{font-size:clamp(48px,6vw,88px);margin:12px 0;line-height:.9}
+.workspace .hero h2{font-size:clamp(19px,2vw,26px);margin:14px 0 10px}
+.workspace .hero p{font-size:14px;line-height:1.6;margin:8px 0 14px}
+.workspace .hero .current-role{margin:5px 0;font-size:12px}
+.workspace .alumni-note{margin:5px 0 8px;font-size:11px}
+.workspace .coastal-mark{margin-top:12px}
+.workspace .ecosystem{padding:15px 12px 6px;max-width:340px;justify-self:center}
+.workspace .ecosystem svg{max-height:240px}
+.workspace .ecosystem p{font-size:11px}
+.workspace .stats{padding:12px 0 15px;gap:10px}
+.workspace .stats article{padding:14px}
+.workspace .stats strong{font-size:36px}
+.dashboard-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 15px}
+.workspace-link{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:13px 16px;border:1px solid var(--line);background:var(--panel);border-radius:8px;text-decoration:none;transition:border-color .2s,background .2s}
+.workspace-link strong{color:var(--text);font-size:14px;line-height:1.4}
+.workspace-link span{font-size:12px;color:var(--muted);grid-column:1}
+.workspace-link .link-arrow{color:var(--accent);grid-column:2;grid-row:1 / span 2;font-size:20px}
+.workspace-link:hover{border-color:var(--blue);background:color-mix(in srgb,var(--panel) 85%,var(--seahawk-teal))}
+.workspace .card{padding:19px}
+.workspace .grid{gap:12px}
+.workspace .story-intro{font-size:14px;margin:6px 0 12px;max-width:900px}
+.workspace .story-progress{margin:14px 0 10px}
+.workspace .story-tabs{margin-bottom:10px}
+.workspace .story-tabs button{padding:10px;gap:3px}
+.workspace .story-tabs b{font-size:21px}
+.workspace .story-arrows{margin:8px 0 12px}
+.workspace .story-arrows button{font-size:12px;padding:8px 12px}
+.workspace .narrative-top{padding:22px 25px}
+.workspace .narrative-top h3{font-size:clamp(25px,3vw,40px);margin:12px 0 15px}
+.workspace .story-question p{font-size:15px}
+.workspace .narrative-body{padding:20px 25px;gap:20px}
+.workspace .chapter-prose p{font-size:14px;line-height:1.8;margin-bottom:14px}
+.workspace .chapter-prose p:first-child:first-letter{font-size:37px}
+.chapter-details{border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin-bottom:12px;background:var(--bg)}
+.chapter-details summary{cursor:pointer;font-size:13px;color:var(--accent);font-weight:650}
+.chapter-details[open] summary{margin-bottom:12px}
+.chapter-details p{padding-top:8px}
+.workspace .story-epilogue{padding:14px 0 0;margin-top:12px}
+.workspace .story-epilogue h3{font-size:24px;margin:7px 0}
+.workspace .story-epilogue p{font-size:13px}
+.workspace .skill-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 16px}
+.workspace .skill-pager span{font-size:12px;color:var(--muted)}
+.workspace .skills{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.workspace .skills button{font-size:13px;padding:11px}
+.workspace .filters button{font-size:12px;padding:8px 12px}
+.workspace .risk-layout{margin:12px 0}
+.workspace .risk-number{font-size:52px}
+.command-dialog{width:min(560px,92vw);max-height:85dvh;overflow:auto}
+.command-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.command-heading h2{font-size:22px;margin:0 0 12px}
+#command-query{width:100%;margin-bottom:12px}
+#command-results{display:grid;gap:7px}
+@media(min-width:1200px){.workspace .dashboard-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.workspace{--rail:175px}.workspace header{padding:18px 9px}.workspace header .brand:after{left:19px;top:70px}.workspace .hero{grid-template-columns:1fr 1fr}.workspace .stats article{padding:10px}.workspace .story-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.workspace .story-tabs small{display:none}}
+@media(max-width:700px){.workspace header{position:sticky;inset:0 0 auto 0;width:100%;height:auto;display:grid;grid-template-columns:auto 1fr auto;padding:9px 12px;gap:6px 10px;overflow:visible;border-bottom:1px solid var(--line);border-right:0}.workspace header .brand{font-size:24px;padding:0;grid-column:1;grid-row:1}.workspace header .brand:after{display:none}.workspace header nav{grid-row:2;grid-column:1 / -1;flex-direction:row;align-items:center;overflow-x:auto;margin:0;gap:5px;scrollbar-width:thin;padding:0 0 3px}.workspace header nav a{white-space:nowrap;padding:7px 9px;font-size:12px}.workspace header nav button{margin:0;align-self:center;padding:7px}.workspace .quick-search{grid-row:1;grid-column:3;white-space:nowrap;padding:6px 8px;font-size:11px}.workspace main{width:100%;margin:0;padding:0 15px 18px}.workspace footer{margin:0}.workspace-tabs{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}.workspace .console-bar{display:none}.workspace .hero{grid-template-columns:1fr;padding:10px 0}.workspace .hero h1{font-size:clamp(55px,13vw,82px)}.workspace .ecosystem{display:none}.workspace .stats{grid-template-columns:repeat(2,1fr)}.workspace .story-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.workspace .story-tabs button{padding:7px 3px}.workspace .story-tabs span{font-size:10px;overflow-wrap:anywhere}.workspace .story-tabs b{font-size:18px}.workspace .narrative-body,.workspace .narrative-top{padding:16px}.workspace .narrative-body aside{padding:15px 0 0}.workspace .workspace-link{padding:10px}.workspace .workspace-link strong{font-size:12px}.workspace .workspace-link span{font-size:11px}}
+@media print{.workspace header,.workspace-tabs,.workspace-context,.quick-search,.story-arrows,.skill-pager{display:none!important}.workspace main,.workspace footer{margin:0;width:100%;max-width:none}.workspace-view[hidden],.narrative-panel[hidden]{display:block!important}.workspace .narrative-body{display:block}.workspace .narrative-body aside{border:0}.workspace .chapter-details{border:0}}
