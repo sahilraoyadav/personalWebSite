@@ -186,3 +186,79 @@ controls.forEach(([id])=>$(id).addEventListener("change",assess));assess();
  main.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const url=new URL(a.href,location.href);if(url.pathname===location.pathname&&url.hash&&views.some(v=>v.id===url.hash.slice(1))){e.preventDefault();activate(url.hash.slice(1));}});
  render(requested());
 })();
+
+/* Visitor-first experience: guided paths, capability atlas, architecture inspector. */
+(()=>{
+ const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+ const svgIcons={
+ research:'<circle cx="12" cy="12" r="8"/><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/>',
+ recruiter:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M3 13h18M10 13v2h4v-2"/>',
+ engineer:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',
+ collaborate:'<circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="m8 11 8-5M8 13l8 5"/>',
+ story:'<path d="M3 4h7a2 2 0 0 1 2 2v15a3 3 0 0 0-3-3H3zM21 4h-7a2 2 0 0 0-2 2v15a3 3 0 0 1 3-3h6z"/>',
+ project:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6h7v8M6 10v7h8"/>',
+ lab:'<path d="M9 3h6m-5 0v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 16h10"/>',
+ skills:'<path d="M3 19v-6h4v6zm7 0V8h4v11zm7 0V3h4v16z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+ };
+ function icon(key){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","currentColor");s.setAttribute("stroke-width","1.6");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");s.innerHTML=svgIcons[key]||svgIcons.project;return s}
+ const navIcons=["story","recruiter","project","research","lab","skills","mail"];
+ document.querySelectorAll("header nav a").forEach((a,i)=>{a.prepend(icon(navIcons[i]||"project"));});
+ const main=document.querySelector("main");if(!main)return;
+ const audience=[
+ {name:"Recruiter",icon:"recruiter",headline:"Understand my fit in minutes.",detail:"Explore the evolution from software engineering to enterprise data protection and hands-on AI security platform development.",links:[["Career & achievements","Five roles, education and recognition","experience.html","recruiter"],["Technical capabilities","Search skills grounded in professional work","skills.html","skills"],["Flagship AI platform","Review architecture and engineering outcomes","projects.html#platform","project"]]},
+ {name:"Security researcher",icon:"research",headline:"Explore the questions behind my work.",detail:"Connect explainable AI risk evaluation with threat classification, trust boundaries and reproducible security experiments.",links:[["Research agenda","Explore agentic AI and data trust boundaries","index.html#research","research"],["Threat modeling","AI-specific threats and standards mapping","ai.html#threats","project"],["Secure agent lab","Experiment with a synthetic authorization flow","ai.html#agent-lab","lab"]]},
+ {name:"Engineer",icon:"engineer",headline:"See the engineering, not just the keywords.",detail:"Follow the journey from cloud resource metadata to structured findings, risk evaluation, API delivery and auditable reporting.",links:[["Architecture inspector","Explore the four stages of my AI platform","projects.html#platform","project"],["Risk assessment","Change configurations and inspect explainable scores","labs.html#risk-lab","lab"],["Technology atlas","Browse related technical skills and research areas","skills.html","skills"]]},
+ {name:"Collaborator",icon:"collaborate",headline:"Find a shared problem to solve.",detail:"Discuss security research, engineering collaboration, open-source ideas and professional knowledge sharing.",links:[["Research questions","Find common technical interests","index.html#research","research"],["Engineering story","Understand my background and approach","index.html#story","story"],["Start a conversation","Research, engineering and speaking opportunities","contact.html","mail"]]}
+ ];
+ const overview=document.querySelector('[data-view="overview"]');
+ if(overview){
+ const guide=make("section","visitor-guide");guide.innerHTML='<div class="section-heading"><div><small>YOUR ROUTE THROUGH THE STUDIO</small><h2>What brings you here?</h2></div><span class="guide-hint">Choose a path</span></div>';
+ const tabs=make("div","visitor-tabs");tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Choose your visitor role");guide.append(tabs);
+ const detail=make("div","visitor-detail");detail.setAttribute("aria-live","polite");guide.append(detail);
+ function pick(i){const p=audience[i];[...tabs.children].forEach((b,j)=>{b.classList.toggle("active",i===j);b.setAttribute("aria-pressed",String(i===j))});detail.replaceChildren();const heading=make("div","visitor-message");heading.append(make("h3","",p.headline),make("p","",p.detail));detail.append(heading);const grid=make("div","visitor-cards");p.links.forEach(([title,desc,href,key])=>{const a=make("a","visitor-card");a.href=href;const visual=make("div","visitor-icon");visual.append(icon(key));a.append(visual,make("strong","",title),make("span","",desc),make("b","visit-arrow","Explore ↗"));grid.append(a)});detail.append(grid)}
+ audience.forEach((p,i)=>{const b=make("button","visitor-tab");b.type="button";b.append(icon(p.icon),make("span","",p.name));b.onclick=()=>pick(i);tabs.append(b)});pick(0);
+ const shortcuts=overview.querySelector(".dashboard-shortcuts");if(shortcuts)shortcuts.replaceWith(guide);else overview.append(guide);
+ const hero=overview.querySelector(".hero");if(hero){const first=hero.firstElementChild;const pitch=make("div","hero-focus");pitch.append(make("small","","CURRENT FOCUS"),make("strong","","Discover AI assets → Explain risk → Enable governance"));first.append(pitch)}
+ }
+ // Clickable architecture stages with a public, non-proprietary detail inspector.
+ const architectureDetails=[
+ ["Discovery & inventory","A clear view of which AI resources exist, where they are deployed and which configuration signals deserve attention.",["Azure SDK for Python","Cross-subscription inventory","ARM resource metadata"],"Inventory and relationship data"],
+ ["Explainable risk & threats","Evaluate network exposure, identity, logging and secrets handling, then classify relevant AI-specific threats with human-readable reasons.",["Deterministic scoring","Prompt injection / data leakage","RAG poisoning / excessive agency"],"Prioritized findings with reasons"],
+ ["Framework mapping","Connect rule-based findings to AI threat techniques and security risk categories for consistent interpretation.",["MITRE ATLAS","OWASP LLM Top 10","Asset-level mapping aggregation"],"Structured standards mapping"],
+ ["Governance delivery","Make results accessible and testable through interfaces, reports and validation workflows.",["FastAPI / REST","JSON, CSV and XLSX","Dashboards and Pytest"],"Auditable exports and decision support"]];
+ document.querySelectorAll(".flagship .architecture").forEach((diagram,index)=>{
+ const panel=make("div","architecture-inspector");panel.setAttribute("aria-live","polite");
+ const cards=[...diagram.querySelectorAll("article")];const buttons=[];
+ cards.forEach((card,i)=>{const button=make("button","architecture-step");button.type="button";button.innerHTML=card.innerHTML;button.prepend(icon(["research","lab","project","skills"][i]));button.append(make("span","architecture-action","Inspect stage ↗"));card.replaceWith(button);buttons.push(button);button.onclick=()=>select(i)});
+ function select(i){const d=architectureDetails[i];buttons.forEach((b,j)=>{b.classList.toggle("active",i===j);b.setAttribute("aria-pressed",String(i===j))});panel.replaceChildren();const content=make("div","architecture-copy");content.append(make("small","","STAGE 0"+(i+1)+" / "+d[0].toUpperCase()),make("h3","",d[0]),make("p","",d[1]));const tech=make("div","architecture-tech");d[2].forEach(t=>tech.append(make("span","tag",t)));content.append(tech);const output=make("div","architecture-output");output.append(icon("project"),make("small","","DELIVERABLE"),make("strong","",d[3]));panel.append(content,output)}
+ diagram.after(panel);select(0);
+ });
+ // Skill breadth is represented by catalog counts, never invented proficiency.
+ const skillFilters=$("skill-filters");
+ if(skillFilters){
+ const atlas=make("details","skill-atlas");atlas.open=true;atlas.append(make("summary","","Capability atlas · select a domain"));
+ const map=make("div","atlas-grid");const entries=Object.entries(skills);const maximum=Math.max(...entries.map(([,v])=>Object.keys(v).length));
+ entries.forEach(([name,items],i)=>{const count=Object.keys(items).length,b=make("button","atlas-domain");b.type="button";const head=make("div","atlas-head");head.append(icon(["engineer","project","research","collaborate","skills","research","lab"][i%7]),make("strong","",name),make("b","",String(count)));const track=make("div","atlas-track"),fill=make("span","atlas-fill");fill.style.width=(count/maximum*100)+"%";track.append(fill);b.append(head,track);b.onclick=()=>{[...skillFilters.children].find(x=>x.textContent===name)?.click();[...map.children].forEach(x=>x.classList.toggle("active",x===b));};map.append(b)});
+ atlas.append(map,make("p","atlas-note","Counts represent catalog topics, not skill ratings. Research topics remain separately identified."));skillFilters.before(atlas);
+ const search=$("search");search.addEventListener("input",()=>[...map.children].forEach(x=>x.classList.remove("active")));skillFilters.addEventListener("click",()=>{[...map.children].forEach((x,i)=>x.classList.toggle("active",entries[i][0]===category));});
+ // Put the explanation alongside the skill browser so visitors need not scroll.
+ const grid=$("skill-grid"),pager=$("skill-count")?.parentElement,detail=$("skill-detail");
+ if(grid&&pager&&detail){const split=make("div","skill-split"),left=make("div","skill-results");grid.before(split);left.append(grid,pager);split.append(left,detail);}
+ }
+ // Risk lab presets and a dynamic, accessible risk contribution graphic.
+ const risk=$("risk-score");
+ if(risk){
+ const controls=[["risk-public",30,"Network"],["risk-identity",25,"Identity"],["risk-logging",15,"Logging"],["risk-secret",20,"Secrets"],["risk-retrieval",10,"Retrieval"]];
+ const presetBar=make("div","risk-presets");presetBar.append(make("small","","START WITH A SCENARIO"));
+ const presetChoices=[["Exposed AI service",[1,1,1,0,0]],["Overprivileged agent",[0,1,0,1,1]],["All factors selected",[1,1,1,1,1]],["Remediation example",[0,0,0,0,0]]];
+ const group=make("div","preset-buttons");
+ presetChoices.forEach(([name,values])=>{const b=make("button","",name);b.type="button";b.onclick=()=>{controls.forEach(([id],i)=>{$(id).checked=Boolean(values[i]);$(id).dispatchEvent(new Event("change",{bubbles:true}))});};group.append(b)});
+ presetBar.append(group);document.querySelector(".risk-layout")?.before(presetBar);
+ const bars=make("div","risk-contributions");bars.setAttribute("aria-label","Selected risk factor contributions");
+ const rows=controls.map(([id,weight,label])=>{const row=make("div","contribution-row"),track=make("div","contribution-track"),fill=make("span","contribution-fill"),num=make("b","");track.append(fill);row.append(make("span","",label),track,num);bars.append(row);return {id,weight,fill,num}});
+ $("risk-meter").after(bars);
+ function redraw(){rows.forEach(({id,weight,fill,num})=>{const n=$(id).checked?weight:0;fill.style.width=(n/30*100)+"%";num.textContent="+"+n});const score=rows.reduce((n,x)=>n+($(x.id).checked?x.weight:0),0);risk.dataset.severity=score>=70?"high":score>=35?"elevated":"low";[...group.children].forEach((b,i)=>{const active=controls.every(([id],j)=>Number($(id).checked)===presetChoices[i][1][j]);b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))})}
+ controls.forEach(([id])=>$(id).addEventListener("change",redraw));redraw();
+ }
+})();
