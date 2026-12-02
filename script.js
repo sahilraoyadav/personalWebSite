@@ -65,3 +65,45 @@ const controls=[["risk-public",30,"Public network access"],["risk-identity",25,"
 function assess(){const selected=controls.filter(([id])=>$(id).checked);const score=selected.reduce((n,x)=>n+x[1],0);$("risk-score").textContent=score+"/100";$("risk-band").textContent=score>=70?"High":score>=35?"Elevated":score>0?"Low":"No selected risk factors";$("risk-meter").value=score;$("risk-reasons").replaceChildren();selected.forEach(([,w,name])=>{const li=document.createElement("li");li.textContent=name+" (+"+w+")";$("risk-reasons").append(li)});if(!selected.length){const li=document.createElement("li");li.textContent="No selected factors; this does not establish that an asset is secure.";$("risk-reasons").append(li)}}
 controls.forEach(([id])=>$(id).addEventListener("change",assess));assess();
 }
+
+/* Progressive enhancement: the complete story remains readable without JS. */
+(()=>{
+ const root=document.getElementById("story-panels");
+ if(!root)return;
+ const panels=[...root.querySelectorAll("[data-story-panel]")];
+ const tabs=[...document.querySelectorAll("[data-chapter]")];
+ const controls=document.getElementById("story-controls");
+ const arrows=document.getElementById("story-arrows");
+ const prev=document.getElementById("story-prev");
+ const next=document.getElementById("story-next");
+ const mode=document.getElementById("story-mode");
+ let current=0, all=false;
+ const hashIndex=()=>panels.findIndex(p=>"#"+p.id===location.hash);
+ function render(){
+  panels.forEach((p,i)=>{p.hidden=!all&&i!==current;});
+  tabs.forEach((t,i)=>{t.classList.toggle("active",i===current&&!all);t.setAttribute("aria-pressed",String(i===current&&!all));});
+  document.getElementById("story-counter").textContent=all?"COMPLETE JOURNEY":"CHAPTER "+String(current+1).padStart(2,"0")+" / "+String(panels.length).padStart(2,"0");
+  document.getElementById("story-progress").value=all?panels.length:current+1;
+  document.getElementById("story-position").textContent=(current+1)+" of "+panels.length;
+  prev.disabled=current===0;
+  next.disabled=current===panels.length-1;
+  mode.textContent=all?"Explore one chapter at a time":"Read all chapters";
+  mode.setAttribute("aria-pressed",String(all));
+  arrows.hidden=all;
+ }
+ function select(i,updateHash=true){
+  current=Math.max(0,Math.min(panels.length-1,i));all=false;render();
+  if(updateHash)history.replaceState(null,"","#"+panels[current].id);
+ }
+ tabs.forEach((t,i)=>{t.addEventListener("click",()=>select(i));t.addEventListener("keydown",e=>{
+  if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;
+  e.preventDefault();const j=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+  select(j);tabs[j].focus();
+ });});
+ prev.addEventListener("click",()=>select(current-1));
+ next.addEventListener("click",()=>select(current+1));
+ mode.addEventListener("click",()=>{all=!all;render();});
+ window.addEventListener("hashchange",()=>{const i=hashIndex();if(i>=0)select(i,false);});
+ controls.hidden=false;
+ const initial=hashIndex();select(initial>=0?initial:0,false);
+})();
